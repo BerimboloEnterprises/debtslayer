@@ -1,0 +1,14 @@
+---
+inclusion: always
+---
+
+# Scanner development
+Read docs/guild-expansion/scanners.md and contracts.md. Implement adapters behind a common interface; no scanner-specific logic in UI or narrative. Each adapter declares supported inputs, applicability, version, ruleset digest, timeout, resource budget and normalized output. Prefer JSON/SARIF; preserve original provenance and sanitized locations. Verify current CLI, licenses, output schema and supported languages before selecting pinned versions. Tools are proposed until verified.
+## Required coverage
+Application security: Semgrep trusted rules for SQL injection, XSS, command injection, traversal, unsafe deserialization, crypto and SSRF. Gitleaks for redacted secret patterns; OSV-Scanner or Trivy for verified dependency advisories. IaC: Checkov or Trivy for Terraform, CloudFormation, Kubernetes, IAM, encryption and exposure; deterministic HCL inspection for constraints/state files. Workflows: zizmor security, actionlint correctness, deterministic test/security/reusable workflow indicators. Hadolint Dockerfile hygiene. Maintainability: TODOs, large files/functions, complexity, duplication, suppressions and language-specific checks. Testing: static test indicators and existing reports only. Operations: health checks, logging, OTel, retry/timeouts, resource limits, monitoring and runbooks. Governance and collaboration: GitHub API and file inspection, including human PR comments, reviews, lead time, PR size and ownership indicators.
+## Execution and normalization
+Quick profile uses bounded metadata/file checks; Deep uses isolated scanners on a bounded commit snapshot; Guild applies per-repo budgets. No arbitrary repository code, builds, hooks, tests or dependency installation. Ignore repository-controlled executable configuration; use trusted pinned rules and disable unsafe helpers. No credentials in workers. Record applicability, truncation, timeout, exit status and partial coverage; never turn tool failure into pass. Deduplicate overlapping rules with stable semantic fingerprints, not line numbers alone. Retain source IDs and severity/confidence. Advisory changes are separate from code changes.
+## Acceptance
+Fixtures include positive, negative, malformed, empty, unsupported, timeout, malicious configuration and duplicate findings. Test adapter parsing and version drift. Verify real opt-in smoke scans; label fixtures. Measure actual duration and resource usage. No secret values in outputs or logs. Follow analysis-integrity.md for collaboration denominators and comparison rules.
+
+Private repositories use the same normalized scanner pipeline after trusted authorized acquisition. Never pass PATs to adapters. Metadata collectors use the scoped credential handle only; denied endpoints are unknown, with reason codes and coverage.

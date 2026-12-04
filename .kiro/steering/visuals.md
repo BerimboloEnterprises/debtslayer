@@ -2,55 +2,37 @@
 inclusion: always
 ---
 
-# DebtSlayer — Visual Experience
+# DebtSlayer — Visual experience
 
-Brand identity decisions are defined in brand.md.
+## Art direction
 
-## Artwork
+Original retro RPG illustrations, readable silhouettes, midnight navy backgrounds, purple shadows, pink magic and selective gold accents. Avoid generic dashboards, glass effects, photorealism and excessive rounded cards. Keep the monster visually dominant.
 
-All artwork is generated with Amazon Bedrock and shipped as static assets in `frontend/public/art`. No images are generated at runtime.
+## Experience layout
 
-| Asset | File | Used for |
-|---|---|---|
-| Ergo the Oracle | `oracle.png` | Landing, summoning and commentary panels |
-| Hydra | `hydra.png` | Oversized-file archetype |
-| Necromancer | `necromancer.png` | Unfinished-work and missing-test archetype |
-| Guardian | `guardian.png` | Healthy repositories |
+Landing: Oracle, canonical hero copy, repository input and primary CTA. Summoning: counter-rotating arcane rings, runes, particles and silhouette; progress reflects real events. Reveal: monster identity and art, evidence and attributes, Quest Journal. Desktop may use a three-column layout; mobile stacks naturally. Provide reduced-motion support and avoid flashing or artificial delays.
 
-### Production method
+## Artwork workflow
 
-`scripts/generate_art.py` draws primitive reference sketches with Pillow and sends them to Stable Image Control Sketch (`us.stability.stable-image-control-sketch-v1:0`, `us-east-1`, `InvokeModel`) with the `pixel-art` preset, control strength 0.35 and PNG output at 512×512. All four images were generated in one concurrent run and used without regeneration. Each prompt shares one style direction: dark fantasy 16-bit illustration, midnight navy background, purple shadows, pink highlights, gold accents, full figure, no text.
+Use original static illustrations generated through Bedrock Stable Image Control Sketch from simple programmatic sketches. Preserve Oracle, Hydra, Necromancer and Guardian; extend with the approved archetype catalogue. Maintain consistent framing and palette. Use CSS/SVG silhouettes and effects as fallback. Do not require runtime generation. Keep promotional artwork distinct from working application screenshots.
 
-The same files are used in the monster showcase and the exported bestiary card.
+## Collectible card
 
-## Landing
+Target 1080×1350 PNG using local assets and browser-side rendering. Include monster art, name, subtitle, repository, actual measurements, quest count, brand footer and truthful attribution. Exclude contributor names and source code. Ensure exported text is readable.
 
-Branding, Ergo with a speech bubble, the canonical headline, a repository input, the summon action, example repositories and an animated fog and particle backdrop. The primary interaction is visible without scrolling on desktop.
+## Visual quality gate
 
-## Summoning ritual
+Playwright supports navigation, DOM inspection, resizing and screenshot capture. Inspect landing, summoning, reveal, evidence, quests and export at desktop and mobile sizes. Check console errors, network failures, overflow, contrast, hierarchy and typography. Actual pixel inspection requires image content and a vision-capable model or human review; a file path is not visual inspection. Automatic screenshot delivery is unconfirmed. Iterate against acceptance criteria; no hackathon refinement timebox applies.
 
-Layered CSS and SVG: counter-rotating rune rings, geometric ritual symbols, pulsing energy, rising particles and a shadow figure with glowing eyes. The shadow figure is deliberately archetype-neutral. Its reveal advances only when a backend stage completes. Stages: entering the dungeon, reading ancient scrolls, investigating the ruins, measuring dark energy, consulting the Oracle, the beast awakens. A discovery log lists measured values as they arrive. There is no artificial waiting beyond a 0.6 s reveal transition.
+## Expanded visual system
 
-## Monster showcase
+Use the established palette and type hierarchy in brand.md. Display typography is for short headings, not long technical paragraphs. Prefer hard edges, pixel-inspired frames, restrained gold accents, strong contrast and clear hierarchy; no generic glassmorphism, photorealism, 3D or excessive rounded panels. Keep original assets and consistent full-body framing. Use original characters, not copied game sprites. Shared art prompt: original dark fantasy retro RPG illustration, authentic 16-bit inspiration, handcrafted shading, strong readable silhouette, midnight navy background, deep purple shadows, magical pink highlights, selective golden accents, premium collectible bestiary artwork, no text or watermark.
 
-Desktop uses three columns (monster 40%, engineering attributes 25%, Quest Journal 35%). Below 1100 px the showcase spans the top and the other columns sit side by side; below 800 px the layout is a single column.
+## Interaction and layouts
 
-- Monster: large framed artwork with idle motion, reveal animation, archetype badge, name, subtitle, lore, heuristic threat level and Ergo's commentary.
-- Attributes: four headline measurements plus expandable findings that show method, evidence and limitations.
-- Quests: priority, effort, flavour, objective, evidence, steps and victory condition, with copy and issue actions.
+Landing is focused on one repository input. Summoning stages reflect real acquisition, scanning and inference events; never invent progress or delay a completed scan for spectacle. Use counter-rotating rings, geometric runes, pink eyes and particles with a short skippable reveal. Sound is optional and muted by default. Desktop reveal targets roughly 40% art, 25% evidence, 35% quests where space permits; mobile stacks without horizontal overflow. Evidence details are expandable and keyboard accessible.
+Bestiary uses collectible art-led cards, not a generic table as the default. Evolution shows previous and current art, comparable deltas, commit references and a readable timeline. Guild raids show per-repository status and a prominent World Boss encounter with affected/assessed counts. Achievements use distinct iconography and rarity labels; do not rely on colour alone. Verdict presents Oracle portrait, threats, improvements, strengths and limitations. Engineering mode prioritises accessible tables and evidence. Radar charts only plot assessed domains; unknown is visibly missing, not zero.
 
-## Bestiary card
+## Export and accessibility
 
-Rendered on a canvas at 1080×1350 from local artwork and bundled fonts. It contains branding, the monster artwork, name, subtitle, repository, four measurements (TODO/FIXME markers, files over 500 lines, test files, quest count), the footer and the Ergo attribution. It excludes source code and contributor names. The user previews the card and downloads a PNG. Native sharing is not implemented.
-
-## Motion and accessibility
-
-Animations are CSS and SVG. `prefers-reduced-motion` disables animations and transitions. There is no flashing and no audio. Controls have visible focus styles and the input has an accessible label.
-
-## Verification
-
-Playwright was used to verify the landing page, summoning, monster reveal, quest journal, card export, mobile layout (390 px), console errors and horizontal overflow for four real repositories. Screenshots are stored in `shots/`. The landing, summoning, result and mobile screens, the `pallets/click` card, and the full result pages for the other three repositories were reviewed as inline images. The exported cards for the other three repositories were captured but not individually reviewed.
-
-## Exclusions
-
-Runtime image generation, procedural sprite engines, custom game engines, WebGL and execution of generated rendering code.
+Keep original 1080×1350 card export working. New evolution and guild exports must exclude private data and identities by default; require explicit preview and permission for private exports. Test actual exported pixels, text wrapping and font loading. Support keyboard navigation, visible focus, reduced motion, contrast and screen reader status announcements. Do not use flashing effects. Inspect actual desktop/mobile screenshots after meaningful UI changes, iterate until acceptance or report remaining defects.

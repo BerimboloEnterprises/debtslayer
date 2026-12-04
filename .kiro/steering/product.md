@@ -2,48 +2,34 @@
 inclusion: always
 ---
 
-# DebtSlayer — Product
+# DebtSlayer — Product contract
 
-## Mission
+DebtSlayer turns public and explicitly authorised private GitHub repositories into personalised RPG encounters. Real engineering evidence drives the experience; fictional monsters make it memorable.
 
-DebtSlayer turns real software engineering findings into an RPG experience that is entertaining and useful. A user submits a public GitHub repository. DebtSlayer analyses a bounded snapshot, summons a monster that represents the detected characteristics, and presents evidence-backed remediation quests.
+## Experience
+- Meet Ergo the Oracle and enter a GitHub repository URL or owner/repo, with optional private-repository token access.
+- Summon a monster through a ritual driven by actual analysis progress.
+- Reveal its identity, artwork, lore and measured engineering attributes.
+- Explore up to three actionable remediation quests with evidence, issue drafts and copyable Markdown.
+- Export a collectible PNG bestiary card.
 
-Amazon Ergo powers the Oracle, which interprets deterministic findings and gives the monster and quests their voice.
+## Product boundaries
+The four mandatory pillars are Oracle, monster showcase, Quest Journal and bestiary export. Healthy repositories may reveal guardians; insufficient evidence remains inconclusive. No invented defects. GitHub issues are drafts opened for the user to review and submit.
 
-## Product pillars (all implemented)
+## Enhancements
+Monster abilities and achievements must be grounded in evidence. A local Guild Bestiary is not multi-user collaboration. Persistent history and shared guilds are expansion goals. Evolution comparisons require comparable snapshots. These are expansion requirements, not claims of delivered functionality.
 
-1. **Ergo the Oracle** welcomes the user, narrates the summoning, introduces the monster and interprets the findings.
-2. **The Monster** is selected deterministically from findings and named by Ergo, with lore, personality and static pixel-art illustration.
-3. **The Quest Journal** presents up to three quests per repository. Each cites verified findings, objectives and a measurable victory condition.
-4. **The Bestiary Card** is a collectible 1080×1350 PNG rendered in the browser.
+## Acceptance
+A complete encounter works from repository input through export and issue draft. Errors remain understandable. Introduce persistence, authentication and deployment incrementally as required by approved expansion specs. Runtime image generation is not required. Preserve the working core throughout.
 
-## User journey
+## Expansion experience
+Preserve the complete original encounter as a regression gate. The expansion adds six destinations: Summoning Chamber, Bestiary, Guild Raids, Quest Journal, Hall of Legends and Oracle’s Observatory. Navigation must preserve encounter state and deep links. New features remain explicitly planned until accepted.
+- Adventurer mode uses the full RPG presentation; Engineering mode presents the same facts in professional language, with filterable evidence, severity, scope and exports. Neither mode changes the underlying assessment.
+- The Bestiary stores immutable encounters and lets users revisit, compare and resummon a repository. Evolution rewards verified improvements and allows regression.
+- Guild raids group repositories, reveal shared rule families as World Bosses and offer coordinated remediation campaigns. Shared guilds require real membership, roles and access controls.
+- The final verdict highlights immediate threats, strategic improvements, strengths and limitations. Achievements reward positive indicators and improvement, not individual productivity.
+## Product quality
+Make every encounter useful even if Bedrock fails. Make partial scans and unavailable checks obvious. Show real findings before decorative scores. Keep the initial public repository flow simple; authentication is required for private repositories and shared data, not necessarily public one-off encounters. Do not add friction merely to support future features. Use the roadmap and approved specs for feature sequencing.
 
-1. **Enter the dungeon.** Landing screen with Ergo, the canonical headline, a repository input and example repositories. No registration.
-2. **Summoning ritual.** Animated ritual driven by real server-sent progress events. Discoveries shown are measured values.
-3. **Monster reveal.** Artwork, name, subtitle, archetype, lore, Oracle commentary, engineering attributes, expandable evidence and a heuristic threat level.
-4. **Quest Journal.** Priority, flavour text, evidence, objectives, victory condition, copy-as-Markdown and a prefilled GitHub issue link.
-5. **Share.** Preview and download the bestiary card.
-
-## Design principles
-
-- Entertainment attracts users; engineering value makes them stay.
-- Code owns the facts. AI owns the interpretation.
-- Healthy repositories summon a Guardian. Concerns are never manufactured.
-- Analysis is bounded and is never presented as a comprehensive audit.
-
-## Implemented archetypes
-
-Hydra (oversized source files), Necromancer (unfinished work and missing test indicators) and Guardian (few detected concerns). Each has final artwork.
-
-## Not implemented (future enhancements)
-
-Revenant, Lich and Golem archetypes; native sharing; audio; dependency vulnerability analysis; replay fixtures.
-
-## Out of scope
-
-Private repositories, user accounts, persistence, automatic code changes, automatic issue submission, vulnerability scanning, runtime image generation, multiplayer and historical tracking.
-
-## Acceptance criteria
-
-A user can submit a public repository, watch the summoning, meet the monster, inspect real evidence, open a prefilled issue draft and download a bestiary card. This flow was verified in a browser against `pallets/click`, `sherlock-project/sherlock`, `curl/curl` and `elementalsouls/Claude-BugHunter`.
+## Private encounters
+Keep anonymous public scanning frictionless. Offer an optional masked token field, permission guidance, private visibility indicator, explicit Bedrock consent and deterministic-only mode. Private results are never publicly shared by default; explain session expiry and rescan requirements.

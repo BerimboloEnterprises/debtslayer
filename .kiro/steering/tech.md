@@ -2,67 +2,30 @@
 inclusion: always
 ---
 
-# DebtSlayer — Technical Architecture
+# DebtSlayer — Technical contract
 
-## Principles
+## Architecture
+React, TypeScript and Vite frontend; FastAPI and Python 3.14.6 backend; CSS/SVG effects; browser-side PNG export. Deterministic bounded repository analysis feeds validated structured Bedrock output. Local execution remains the initial expansion target. Persistence and authentication are introduced through approved specs; cloud deployment is a later phase. Docker/Colima supports local isolated workers. Do not downgrade runtimes without approval.
 
-Keep analysis deterministic. Use one runtime model. Validate all AI output. Keep the stack small: no database, no authentication, no queue.
+## Bedrock intelligence
+Region us-east-1; inference profile `us.amazon.ergo-1.0`; Converse API. Supply maxTokens, not temperature. Concatenate text blocks only; do not expose or log reasoning content. Validate structured JSON and stop reason. At most one bounded repair attempt; preserve deterministic findings with clearly labelled fallback on failure. Display actual latency and token usage if available.
 
-## Stack
+## Bedrock artwork
+Region us-east-1; inference profile `us.stability.stable-image-control-sketch-v1:0`; InvokeModel with JSON containing base64 PNG `image`, `prompt`, `negative_prompt`, `style_preset: pixel-art`, `control_strength: 0.35`, `output_format: png`, and optional seed. Decode the first returned image from base64. Use Pillow to create original sketches. Static assets only; no Nova Canvas, Stable Image Core or Ergo pixel rendering. Both selected inference workflows were tested in preparation; application integration is a separate verification step.
 
-- Frontend: React, TypeScript, Vite, CSS, SVG animations and canvas PNG export. Fonts via `@fontsource`.
-- Backend: Python 3.14, FastAPI, Pydantic, httpx, boto3.
-- Testing: pytest unit tests (`backend/test_core.py`) and Playwright-driven browser verification.
-- Local only. The app runs on `localhost`; cloud deployment is not part of this build.
+## API contract
+Return repository metadata, commit reference when available, scan scope, limitations, stable finding IDs, monster identity, artwork ID, Oracle commentary, quests and available telemetry. Progress events reflect actual stages and verified discoveries. Validate all AI-generated references against findings.
 
-## Request flow
+## Security and reliability
+Accept validated GitHub repositories; private acquisition requires a user-supplied read-only token and explicit authorization and access controls. Prevent SSRF and symlink escape. Bound downloads, file sizes, scan time, concurrency and inference. Never execute repository code, dependencies or hooks. Treat source as untrusted data, not instructions. Send only sanitized structured evidence to models; no raw source or secret values. Keep AWS credentials server-side; never commit secrets. Sanitize rendered content. GitHub issue URLs use encoded title and body; users submit manually. Provide copy fallback.
 
-1. `GET /api/summon?repo=…` opens a server-sent event stream. `EventSource` was chosen over WebSockets for simplicity and automatic framing.
-2. `backend/github.py` validates input, then reads from `api.github.com` and `raw.githubusercontent.com` only. Fixed hosts prevent SSRF.
-3. `backend/analysis.py` emits real `progress` events and produces findings, an archetype and a heuristic threat level.
-4. `backend/ergo.py` sends sanitised findings to Amazon Ergo and validates the response.
-5. The stream ends with a `result` event, or an `error` event containing a user-safe message.
+## Sustainable architecture
+Inspect current source before changing paths, dependencies or contracts. Preserve React/Vite/TypeScript, FastAPI, Python 3.14 and existing Bedrock integration. Node 26 is the recorded baseline; verify installed versions. Use scanner containers for incompatible tool runtimes rather than downgrading the app. Introduce a pluggable scanner interface, asynchronous jobs, normalized findings, immutable snapshots, deterministic versioned assessment, narrative generation and presentation as separate responsibilities. Keep a compatible original encounter API until migration is tested.
+Use SQLite behind a storage interface for local history and guild development; migrations must be tested and reversible where practical. Persist immutable snapshots with commit, scanner/ruleset versions, scope and policy. Jobs support queued/running/partial/completed/failed/cancelled states, bounded retries, cancellation, idempotency and real progress. No database or queue dependency in the original flow until its migration is approved.
+Cloud proposal: ECS Fargate isolated scanner tasks, SQS and optionally Step Functions orchestration, DynamoDB/S3 persistence, EventBridge scheduling, CloudWatch, Secrets Manager and Cognito where needed. Terraform owns approved infrastructure. Verify service availability, costs, IAM and migration design before provisioning. Do not deploy or spend without approval.
+## Model and API reliability
+Keep inference profiles configurable; verify model availability and parameters against actual runtime. Do not substitute a model silently. Validate schema, IDs, lengths, stop reason and factual claims; preserve deterministic evidence on timeout, malformed output or throttling. Do not expose hidden reasoning. Record actual model, latency and token usage only. Use bounded concurrency and budgets. Generate static artwork offline using the existing script after inspecting it; retain original assets and fallback silhouettes.
+See contracts.md for proposed v2 APIs and schemas. Validate ownership, pagination and idempotency; generate frontend types from OpenAPI where practical. Keep scanner workers isolated from credentials and application control plane; no public Docker socket.
 
-The contract is defined in `backend/models.py` and mirrored in `frontend/src/types.ts`. Progress events contain stage, status, message and an optional discovery. The overall request has a 120 s timeout.
-
-## Amazon Bedrock
-
-**Oracle (runtime):** Bedrock Converse in `us-east-1` with inference profile `us.amazon.ergo-1.0`. The foundation model identifier is `amazon.ergo-1.0`, and the profile is overridable via `ERGO_MODEL_ID`. Credentials use the standard AWS provider chain and never reach the front end.
-
-Implementation notes:
-- The `temperature` parameter is not sent because Ergo does not accept it.
-- Responses may contain `reasoningContent` blocks. Only `text` blocks are read; reasoning is not decoded or logged.
-- Reasoning tokens count toward `maxTokens`. An initial limit of 3000 truncated responses with `stopReason=max_tokens`, so the limit is 8000. Responses whose `stopReason` is not `end_turn` are rejected.
-- One bounded repair attempt follows invalid JSON.
-- A single call produces the monster name, subtitle, lore, personality, Oracle lines and quests.
-- Telemetry comes from the Bedrock response: model ID, measured latency, output tokens and total tokens, summed over attempts. Input tokens are returned but not displayed because cached tokens make them hard to interpret.
-
-**Artwork (development time only):** Stable Image Control Sketch via `InvokeModel`. See visuals.md. The application has no runtime image-generation dependency.
-
-## Fallback
-
-If Ergo fails, returns invalid JSON or returns no valid quests, the backend returns a labelled fallback monster name and deterministic quests for the flagged findings. The UI shows "fallback mode". Findings are unaffected.
-
-## GitHub issues
-
-Issue Markdown is built by the backend from validated quest content and verified evidence. The "Create GitHub issue" action opens `https://github.com/<owner>/<repo>/issues/new` with encoded title and body in a new tab. No GitHub write permission, OAuth or App is used, and the app never claims that an issue was created. A Markdown copy action is provided and uses a prompt fallback if the clipboard is unavailable.
-
-## Bestiary export
-
-The canvas renderer in `frontend/src/card.ts` draws the card from local assets after waiting for bundled fonts. The PNG is generated client-side and downloaded as `debtslayer-<owner>-<repo>.png`.
-
-## Configuration
-
-Environment variables: `AWS_REGION`, `ERGO_MODEL_ID`, optional `GITHUB_TOKEN` (read-only; raises rate limits). `.env.example` lists them. Secrets are never committed.
-
-## Error handling
-
-Handled with user-safe messages: invalid input, missing or private repository, GitHub rate limits, request timeout, incomplete or invalid model output (fallback) and PNG failure. Stack traces and credentials are not exposed.
-
-## Runtime
-
-Python 3.14.6, Node.js 26.5.0, npm 11.17.0 on macOS ARM64. Containerisation is not implemented.
-
-## Not implemented
-
-Docker image, cloud deployment, caching, persisted results and dependency advisory lookups.
+## Private acquisition
+Use a trusted GitHub API acquisition component with transient credentials, separate from scanner workers. Prefer authenticated archive/API acquisition without embedding tokens in URLs. Keep credentials in memory only with bounded TTL, job/session binding and cleanup; never serialize into queues or durable jobs. For distributed workers, require an approved secure credential broker or complete acquisition before dispatch. Restart/expiry requires reauthorization. See security.md and the private access brief.
