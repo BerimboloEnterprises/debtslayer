@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+boto3
+pydantic
+httpx
+pillow
+pytest
